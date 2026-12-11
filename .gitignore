@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Packaged builds
+dist/
+out/
+build/
+
+# Personal user goal data
+data/*.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goaltrack — Bản Đồ Hành Trình Chinh Phục Mục Tiêu</title>
+    <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+    <!-- Celebration Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <div class="app-shell">
+        <!-- Left Navigation Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark" title="Goaltrack">
+                    <img src="assets/icon_Goaltrack.png" alt="Goaltrack" class="brand-logo-img" />
+                </div>
+                <div class="brand-text">
+                    <h1>Goaltrack</h1>
+                    <span>Hành trình mục tiêu</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu" id="nav-menu">
+                <button class="nav-item active" data-view="overview">
+                    <span class="nav-icon">◈</span>
+                    <span>Bản đồ mục tiêu</span>
+                </button>
+                <button class="nav-item" data-view="focus">
+                    <span class="nav-icon">◎</span>
+                    <span>Tập trung hôm nay</span>
+                </button>
+                <button class="nav-item" data-view="journal">
+                    <span class="nav-icon">✎</span>
+                    <span>Nhật ký hành trình</span>
+                </button>
+            </nav>
+
+            <!-- Quick Jump List of Active Journeys -->
+            <div class="sidebar-journeys">
+                <div class="sidebar-section-label">HÀNH TRÌNH CỦA BẠN</div>
+                <div id="sidebar-journey-list" class="sidebar-journey-list"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="service-status" id="service-status">
+                    <span class="status-dot"></span>
+                    <span>4 Microservices Sẵn Sàng</span>
+                </div>
+                <button class="quit-app-btn" id="quit-app-btn" title="Thoát ứng dụng">
+                    <span>⏻</span>
+                    <span>Thoát ứng dụng</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h2 id="page-title">Bản đồ hành trình mục tiêu</h2>
+                    <p id="page-subtitle">Chia mục tiêu lớn thành các chặng nhỏ rõ ràng và tick chinh phục từng bước</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn btn-primary" id="create-journey-btn">
+                        + Đặt mục tiêu mới
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-area" id="view-container"></main>
+        </div>
+    </div>
+
+    <!-- Reusable Modal -->
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+        <div class="modal-card" id="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Mục tiêu</h3>
+                <button class="icon-btn" id="modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- OOP Frontend Modules -->
+    <script src="js/core/ApiClient.js"></script>
+    <script src="js/components/ToastManager.js"></script>
+    <script src="js/components/ConfettiEffect.js"></script>
+    <script src="js/components/ProgressRing.js"></script>
+    <script src="js/views/JourneyModal.js"></script>
+    <script src="js/views/OverviewView.js"></script>
+    <script src="js/views/JourneyDetailView.js"></script>
+    <script src="js/views/FocusView.js"></script>
+    <script src="js/views/JournalView.js"></script>
+    <script src="js/AppController.js"></script>
+</body>
+</html>
